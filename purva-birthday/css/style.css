@@ -1,0 +1,243 @@
+:root {
+  --pink: #ffc2e2;
+  --purple: #d8b4ff;
+  --lavender: #efe6ff;
+  --sky: #d7ecff;
+  --text: #5a4f73;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(170deg, #fff, var(--lavender));
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  position: relative;
+}
+
+.slide {
+  width: min(100%, 420px);
+  min-height: 88vh;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  padding: 22px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.slide.active { pointer-events: auto; z-index: 2; }
+
+.card-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 14px 35px rgba(167, 133, 216, 0.2);
+  padding: 18px;
+  position: relative;
+}
+
+h1, h2, h3, p { margin: 10px 0; }
+
+.emoji { font-size: 4rem; }
+
+.btn {
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(130deg, var(--pink), var(--purple));
+  color: #493c67;
+  min-width: 160px;
+}
+
+.instruction-box {
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 2px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(140deg, var(--sky), var(--pink)) border-box;
+}
+
+.gift-btn {
+  font-size: 5rem;
+  border: 0;
+  background: transparent;
+}
+
+.cake-stage,
+.cut-stage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.cake-base,
+.cake-whole {
+  width: 180px;
+  margin: 0 auto;
+  position: relative;
+  top: 70px;
+}
+
+.cake-base::before,
+.cake-top {
+  content: "";
+  display: block;
+  height: 30px;
+  border-radius: 12px 12px 8px 8px;
+  background: #ffe6f2;
+}
+
+.cake-base::after,
+.cake-bottom {
+  content: "";
+  display: block;
+  height: 64px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(140deg, #ffd3ea, #e3d0ff);
+  font-weight: 700;
+  line-height: 64px;
+  color: #7a568d;
+}
+
+.sprinkles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.knife {
+  position: absolute;
+  top: 86px;
+  left: -80px;
+  font-size: 2rem;
+  z-index: 3;
+}
+
+.cake-slices {
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 2.3rem;
+}
+
+.hidden { display: none !important; }
+
+.hearts-layer,
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flip-card {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1/1;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+}
+
+.front {
+  background: linear-gradient(150deg, var(--sky), var(--pink));
+}
+
+.ribbon {
+  width: 60%;
+  height: 12px;
+  border-radius: 8px;
+  background: #fff;
+  margin: 0 auto 16px;
+}
+
+.back {
+  background: #fff;
+  transform: rotateY(180deg);
+  font-size: 0.9rem;
+}
+
+.sign { font-weight: 700; }
+.tap-hint { opacity: 0.7; }
+
+.celebration .floating-decor {
+  position: absolute;
+  top: 14%;
+  font-size: 1.5rem;
+}
+
+.secret-btn {
+  position: absolute;
+  right: 8%;
+  bottom: 16%;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.2;
+  background: #f4d3ff;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(75, 58, 99, 0.25);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.popup-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+  max-width: 320px;
+}
+
+@media (min-width: 768px) {
+  .slide { min-height: 80vh; }
+}

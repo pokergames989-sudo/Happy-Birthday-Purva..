@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Purva</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="slide active" data-slide="1">
+      <div class="hearts-layer" id="loadingHearts"></div>
+      <h1>Loading your birthday surprise…</h1>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="card-box">
+        <p class="emoji">🐼</p>
+        <h2>Someone very special was born today.</h2>
+        <p>Yes… it's you.</p>
+        <button class="btn" data-next="3">Start Surprise</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="card-box">
+        <div class="instruction-box">Tap the gift</div>
+        <button class="gift-btn" id="giftButton" aria-label="Tap gift">🎁</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="card-box">
+        <h2>Let's decorate a cake</h2>
+        <div class="cake-stage" id="decorateStage">
+          <div class="cake-base decorated"></div>
+          <div class="sprinkles-layer" id="decorateSprinkles"></div>
+        </div>
+        <button class="btn" data-next="5">Continue</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="card-box">
+        <h2 id="birthdayReveal" class="hidden">🎉 Happy Birthday Purva 🎉</h2>
+        <div class="cut-stage" id="cutStage">
+          <div class="knife" id="knife">🔪</div>
+          <div class="cake-whole" id="wholeCake">
+            <div class="cake-top"></div>
+            <div class="cake-bottom">Purva</div>
+          </div>
+          <div class="cake-slices hidden" id="cakeSlices">
+            <span>🍰</span><span>🍰</span><span>🍰</span><span>🍰</span>
+          </div>
+          <div class="sprinkles-layer" id="cutSprinkles"></div>
+        </div>
+        <button class="btn" id="cutBtn">Cut the Cake</button>
+        <button class="btn hidden" id="postCutBtn" data-next="6">Continue</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="hearts-layer" id="flowerHearts"></div>
+      <div class="card-box">
+        <p class="emoji">🌹</p>
+        <h2>A flower for you</h2>
+        <button class="btn" data-next="7">Take Flower</button>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="card-box">
+        <div class="flip-card" id="flipCard">
+          <div class="flip-inner">
+            <div class="flip-face front">
+              <div class="ribbon"></div>
+              <h3>A Special Surprise for You</h3>
+            </div>
+            <div class="flip-face back">
+              <p>
+                Happy Birthday! 🎉<br />
+                Wishing you a day full of smiles, laughter, and everything you love.<br />
+                You’re truly special, and I hope this year brings you lots of happiness and success. ✨
+              </p>
+              <p class="sign">— From Adwait 😉</p>
+            </div>
+          </div>
+        </div>
+        <p class="tap-hint">Tap the card</p>
+        <button class="btn" data-next="8">Continue</button>
+      </div>
+    </section>
+
+    <section class="slide celebration" data-slide="8">
+      <div class="confetti-layer" id="confettiLayer"></div>
+      <div class="floating-decor">✨ 🎈 💖 🌟</div>
+      <div class="card-box final-box">
+        <h2>Happy Birthday Purva 🎉<br />Hope this day brings you lots of happiness.</h2>
+      </div>
+      <button class="secret-btn" id="secretBtn" aria-label="secret"></button>
+    </section>
+  </main>
+
+  <div class="popup hidden" id="secretPopup" role="dialog" aria-live="polite">
+    <div class="popup-box">
+      <p>Just a small secret…<br />someone might think you're pretty amazing. 💫😉💖</p>
+      <button class="btn" id="closePopup">Aww</button>
+    </div>
+  </div>
+
+  <script src="js/hearts.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
